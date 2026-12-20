@@ -1,6 +1,7 @@
 from airflow.sdk import DAG, task
 from datetime import timedelta
 from pathlib import Path
+from alert_handler import failure_alert
 import pendulum
 import subprocess
 import sys
@@ -46,7 +47,8 @@ with DAG(
     default_args={
         "owner": "Sridhar",
         "retries": 2,
-        "retry_delay": timedelta(minutes=2)
+        "retry_delay": timedelta(minutes=2),
+        "on_failure_callback": failure_alert
     },
     tags=["Hotel", "ETL", "Data Engineering"]
 ) as dag:
