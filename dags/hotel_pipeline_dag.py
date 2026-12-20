@@ -68,8 +68,20 @@ with DAG(
                 "/opt/airflow/scripts/extract_api.py"
             ],
             check=True
-        )
+        )    
         print("API extraction successful")
+
+    @task
+    def integrate_api_reviews():
+        subprocess.run(
+            [
+                sys.executable,
+                "/opt/airflow/scripts/api_incremental.py"
+            ],
+            check=True
+        )
+        print("API incremental integration successful")
+
     # Task 2 - Detect new records
     @task
     def detect_new_records():
@@ -147,6 +159,7 @@ with DAG(
     (
                check_database()
         >> extract_api_data()
+        >> integrate_api_reviews()
         >> detect_new_records()
         >> incremental_etl()
         >> data_quality_checks()
