@@ -1,0 +1,32 @@
+{
+    "name": "Hotel Batch Data Pipeline",
+    "image": "mcr.microsoft.com/devcontainers/universal:2",
+
+    "features": {
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    },
+
+    "forwardPorts": [8080, 8025],
+
+    "portsAttributes": {
+        "8080": {
+            "label": "Apache Airflow",
+            "onAutoForward": "notify"
+        },
+        "8025": {
+            "label": "Mailpit Notifications",
+            "onAutoForward": "notify"
+        }
+    },
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-azuretools.vscode-docker"
+            ]
+        }
+    },
+
+    "postCreateCommand": "bash setup.sh"
+}

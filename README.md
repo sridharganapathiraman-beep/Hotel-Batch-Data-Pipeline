@@ -1,5 +1,7 @@
 # Hotel Batch Data Pipeline
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/sridharganapathiraman-beep/Hotel-Batch-Data-Pipeline)
+
 An incremental and monitored ETL pipeline designed to automate hotel data processing, validation and analytics warehouse integration.
 
 ## Project Overview
@@ -453,6 +455,6 @@ python scripts/performance_test.py
 
 **Sridhar Ganapathiraman**
 
-Data Engineer Internship in Guwahati
+Data Engineer Internship in Guwahati (Remote)
 Yuva Intern  
 15 December 2026 – 09 February 2027
