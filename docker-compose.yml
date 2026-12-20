@@ -1,5 +1,18 @@
 services:
-
+  review-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hotel-review-api
+    entrypoint: ["python", "/opt/airflow/scripts/review_api.py"]
+    environment:
+      API_HOST: "0.0.0.0"
+    volumes:
+      - ./scripts:/opt/airflow/scripts
+      - ./data:/opt/airflow/data:ro
+    networks:
+      - hotel-network
+    restart: unless-stopped
   airflow:
     build:
       context: .
@@ -24,6 +37,7 @@ services:
       AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Kolkata
       DB_HOST: hotel-postgres
       DB_PORT: "5432"
+      API_URL: "http://review-api:5000/api/reviews"
 
     ports:
       - "127.0.0.1:8080:8080"

@@ -60,7 +60,16 @@ with DAG(
             with conn.cursor() as cur:
                 cur.execute("SELECT 1")
                 print("Database connection successful")
-
+    @task
+    def extract_api_data():
+        subprocess.run(
+            [
+                sys.executable,
+                "/opt/airflow/scripts/extract_api.py"
+            ],
+            check=True
+        )
+        print("API extraction successful")
     # Task 2 - Detect new records
     @task
     def detect_new_records():
@@ -136,7 +145,8 @@ with DAG(
 
     # Define execution sequence
     (
-        check_database()
+               check_database()
+        >> extract_api_data()
         >> detect_new_records()
         >> incremental_etl()
         >> data_quality_checks()

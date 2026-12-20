@@ -1,10 +1,11 @@
+import os
 import requests
 from pathlib import Path
 import json
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-API_URL = "http://127.0.0.1:5000/api/reviews"
+API_URL = os.getenv("API_URL", "http://127.0.0.1:5000/api/reviews")
 
 page = 1
 limit = 5000
