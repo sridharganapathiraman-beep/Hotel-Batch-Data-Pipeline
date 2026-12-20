@@ -30,7 +30,7 @@ sources = [
     ("bookings.csv", "booking_id"),
     ("inventory.csv", None),
     ("stays.csv", "stay_id"),
-    ("reviews.json", "review_id")
+    ("api_reviews.json", "review_id")
 ]
 
 BATCH_ID = "INITIAL_LOAD_001"
@@ -60,7 +60,7 @@ def load_staging():
         for filename, key in sources:
 
             file_path = DATA_DIR / filename
-            source_name = file_path.stem
+            source_name = "reviews" if filename == "api_reviews.json" else file_path.stem
             count = 0
 
             print(f"Processing {filename}...")
