@@ -1,0 +1,47 @@
+services:
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: hotel-airflow
+
+    command: standalone
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      AIRFLOW_HOME: /opt/airflow/state
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__PARALLELISM: "1"
+      AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "1"
+      AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Kolkata
+      DB_HOST: hotel-postgres
+      DB_PORT: "5432"
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./scripts:/opt/airflow/scripts
+      - ./sql:/opt/airflow/sql
+      - ./data:/opt/airflow/data
+      - airflow_state:/opt/airflow/state
+
+    networks:
+      - hotel-network
+
+networks:
+  hotel-network:
+    external: true
+    name: hotel-network
+
+volumes:
+  airflow_state:

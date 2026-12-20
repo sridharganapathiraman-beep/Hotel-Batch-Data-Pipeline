@@ -1,0 +1,8 @@
+pandas
+numpy
+faker
+requests
+psycopg[binary]
+python-dotenv
+flask
+sqlalchemy
